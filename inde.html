@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proposta Comercial — Dra. Rayna Coelho · HighMedia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --gold: #b59a6a;
+      --gold-light: #d4bb8a;
+      --gold-pale: #f5ede0;
+      --dark: #1a1612;
+      --dark-mid: #2e2820;
+      --text: #3d352b;
+      --text-mid: #7a6e62;
+      --text-light: #a89e94;
+      --border: rgba(181,154,106,0.2);
+      --border-strong: rgba(181,154,106,0.45);
+      --bg: #faf8f5;
+      --card-bg: #ffffff;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+ 
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+      z-index: 999;
+    }
+ 
+    /* ── PAGE CONTAINER ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+ 
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes shimmer {
+      0%,100% { opacity: 0.5; }
+      50%      { opacity: 1; }
+    }
+ 
+    .fade-up { animation: fadeUp 0.9s ease both; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.4s; }
+    .d4 { animation-delay: 0.55s; }
+    .d5 { animation-delay: 0.7s; }
+    .d6 { animation-delay: 0.85s; }
+    .d7 { animation-delay: 1.0s; }
+ 
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.7s ease both;
+    }
+ 
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+    .logo strong {
+      color: var(--dark);
+      font-weight: 500;
+    }
+ 
+    .doc-info {
+      text-align: right;
+    }
+    .doc-info p {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+ 
+    /* ── ORNAMENTAL DIVIDER ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 3rem 0;
+    }
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border-strong), transparent);
+      transform-origin: left;
+      animation: lineGrow 1.2s ease both;
+      animation-delay: 0.3s;
+    }
+    .ornament-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+ 
+    /* ── HERO ── */
+    .hero { padding: 1rem 0 0.5rem; }
+ 
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+ 
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+ 
+    .hero-subtitle {
+      font-size: 0.88rem;
+      letter-spacing: 0.07em;
+      color: var(--text-mid);
+      margin-top: 0.75rem;
+    }
+ 
+    /* ── INTRO ── */
+    .intro-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-mid);
+      line-height: 1.75;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2rem 0 0;
+    }
+ 
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+ 
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+ 
+    .service-card {
+      background: var(--card-bg);
+      padding: 1.75rem 1.6rem;
+      transition: background 0.3s ease;
+    }
+    .service-card:hover { background: var(--gold-pale); }
+ 
+    .service-symbol {
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+      line-height: 1;
+    }
+ 
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+ 
+    .service-list {
+      list-style: none;
+    }
+    .service-list li {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      padding: 0.28rem 0;
+      padding-left: 1rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .service-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 5px;
+      height: 1px;
+      background: var(--gold);
+    }
+ 
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 1rem;
+    }
+ 
+    .price-card {
+      border: 1px solid var(--border);
+      padding: 2rem 1.75rem;
+      background: var(--card-bg);
+      position: relative;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .price-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 40px rgba(181,154,106,0.08);
+    }
+ 
+    .price-card.main {
+      border-color: var(--gold);
+    }
+    .price-card.main::after {
+      content: 'Mês inicial';
+      position: absolute;
+      top: -11px;
+      left: 1.75rem;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+    }
+ 
+    .price-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.4rem;
+    }
+ 
+    .price-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .price-number sup {
+      font-size: 1.4rem;
+      vertical-align: top;
+      margin-top: 0.5rem;
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 400;
+    }
+ 
+    .price-recurrence {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+ 
+    .price-extra {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+    .price-extra strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+ 
+    .price-obs {
+      margin-top: 0.6rem;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-style: italic;
+      line-height: 1.5;
+    }
+ 
+    /* ── CONDITIONS ── */
+    .conditions {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+      padding: 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .conditions::before {
+      content: '§';
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      color: rgba(181,154,106,0.06);
+      font-weight: 300;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .conditions p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.85;
+      position: relative;
+    }
+    .conditions p strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+ 
+    /* ── TIMELINE ── */
+    .timeline { margin-bottom: 1rem; }
+ 
+    .tl-item {
+      display: grid;
+      grid-template-columns: 120px 24px 1fr;
+      gap: 0 20px;
+      margin-bottom: 0;
+    }
+ 
+    .tl-period {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      padding-top: 0.25rem;
+      text-align: right;
+    }
+ 
+    .tl-spine {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--bg);
+      outline: 1px solid var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.22rem;
+    }
+    .tl-line {
+      flex: 1;
+      width: 1px;
+      background: var(--border);
+      margin: 4px 0;
+      min-height: 36px;
+    }
+ 
+    .tl-content {
+      padding-bottom: 2.2rem;
+    }
+    .tl-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+    .tl-desc {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+ 
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+ 
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+    .footer-logo strong { color: var(--text-mid); font-weight: 500; }
+ 
+    .footer-right { text-align: right; }
+    .footer-right p {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+    .footer-right strong {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+ 
+    .validity-badge {
+      display: inline-block;
+      border: 1px solid var(--border-strong);
+      padding: 4px 14px;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.5rem;
+    }
+ 
+    /* ── PRINT / RESPONSIVE ── */
+    @media (max-width: 620px) {
+      .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 80px 20px 1fr; }
+      .conditions { padding: 2rem 1.5rem; }
+      header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .doc-info { text-align: left; }
+    }
+ 
+    @media print {
+      body { background: white; }
+      .fade-up { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+ 
+<div class="page">
+ 
+  <!-- HEADER -->
+  <header>
+    <div class="logo">high<strong>media</strong></div>
+    <div class="doc-info">
+      <p>Proposta Comercial</p>
+      <p>Março · 2026</p>
+      <p>Referência RC-0317</p>
+    </div>
+  </header>
+ 
+  <!-- HERO -->
+  <div class="ornament fade-up d1">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+ 
+  <div class="hero fade-up d2">
+    <p class="hero-eyebrow">Apresentada a</p>
+    <h1 class="hero-title">Dra. Rayna <em>Coelho</em></h1>
+    <p class="hero-subtitle">Solução integrada de marketing digital e crescimento</p>
+    <p class="intro-text">
+      Desenvolvemos uma estratégia completa para posicionar e escalar a sua presença digital, com tráfego, conteúdo, produto e relacionamento integrados em um único ecossistema.
+    </p>
+  </div>
+ 
+  <div class="ornament fade-up d3">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+ 
+  <!-- SERVICES -->
+  <div class="fade-up d3">
+    <p class="section-title">Escopo dos serviços</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-symbol">◈</div>
+        <p class="service-name">Tráfego Pago</p>
+        <ul class="service-list">
+          <li>Gestão de campanhas Meta Ads</li>
+          <li>Gestão de campanhas Google Ads</li>
+          <li>Segmentação e otimização contínua</li>
+          <li>Relatórios mensais de performance</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-symbol">◇</div>
+        <p class="service-name">Social Media</p>
+        <ul class="service-list">
+          <li>Estratégia de conteúdo</li>
+          <li>Calendário editorial mensal</li>
+          <li>Agendamento de posts</li>
+          <li>Design profissional</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-symbol">△</div>
+        <p class="service-name">Infoproduto</p>
+        <ul class="service-list">
+          <li>Estruturação completa no 1º mês</li>
+          <li>Criação da esteira de vendas</li>
+          <li>Participação nos resultados</li>
+          <li>Suporte pós-lançamento</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-symbol">○</div>
+        <p class="service-name">CRM</p>
+        <ul class="service-list">
+          <li>Configuração completa da plataforma</li>
+          <li>Automações de relacionamento</li>
+          <li>Gestão e nutrição de leads</li>
+          <li>Acompanhamento de jornada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="ornament fade-up d4">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+ 
+  <!-- PRICING -->
+  <div class="fade-up d4">
+    <p class="section-title">Investimento</p>
+    <div class="pricing-grid">
+      <div class="price-card main">
+        <p class="price-tag">Mensalidade</p>
+        <p class="price-number"><sup>R$</sup>2.500</p>
+        <p class="price-recurrence">por mês</p>
+        <div class="price-extra">
+          + <strong>20% sobre vendas</strong> do infoproduto
+          <p class="price-obs">* Isento dos 20% no 1º mês, período dedicado integralmente à construção e lançamento do infoproduto.</p>
+        </div>
+      </div>
+      <div class="price-card">
+        <p class="price-tag">A partir do 2º mês</p>
+        <p class="price-number"><sup>R$</sup>3.000</p>
+        <p class="price-recurrence">por mês</p>
+        <div class="price-extra">
+          + <strong>20% sobre vendas</strong> do infoproduto
+          <p class="price-obs">* Participação proporcional aos resultados reais gerados, alinhando nosso sucesso ao seu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="ornament fade-up d5">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+ 
+  <!-- CONDITIONS -->
+  <div class="fade-up d5">
+    <p class="section-title">Condições comerciais</p>
+    <div class="conditions">
+      <p>
+        No <strong>primeiro mês</strong>, nossa equipe se dedicará integralmente à estruturação completa do seu infoproduto, da concepção à publicação. Por esse motivo, a participação de <strong>20% sobre as vendas</strong> não se aplica nesse período inicial. A partir do <strong>segundo mês</strong>, a mensalidade passa a <strong>R$ 3.000/mês</strong>, com participação proporcional ao sucesso das vendas, alinhando nossos resultados diretamente aos seus. Essa estrutura foi desenhada para garantir máximo comprometimento da nossa equipe em cada etapa da jornada.
+      </p>
+    </div>
+  </div>
+ 
+  <div class="ornament fade-up d6">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+ 
+  <!-- TIMELINE -->
+  <div class="fade-up d6">
+    <p class="section-title">Cronograma de entrega</p>
+    <div class="timeline">
+ 
+      <div class="tl-item">
+        <p class="tl-period">Semanas 1–2</p>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-title">Onboarding e Imersão</p>
+          <p class="tl-desc">Briefing completo, definição de personas, posicionamento jurídico e tom de comunicação da marca.</p>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <p class="tl-period">Semanas 2–3</p>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-title">Estruturação e Criação</p>
+          <p class="tl-desc">Desenvolvimento do infoproduto, configuração do CRM, início das campanhas de tráfego e primeiros conteúdos de social media.</p>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <p class="tl-period">Semana 4</p>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-title">Lançamento</p>
+          <p class="tl-desc">Infoproduto no ar, campanhas ativas e presença digital consolidada.</p>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <p class="tl-period">Contínuo</p>
+        <div class="tl-spine"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <p class="tl-title">Otimização e Crescimento</p>
+          <p class="tl-desc">Monitoramento constante de resultados, ajuste de campanhas, produção de conteúdo e gestão do relacionamento com clientes.</p>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <!-- FOOTER -->
+  <footer class="fade-up d7">
+    <div class="footer-logo">high<strong>media</strong></div>
+    <div class="footer-right">
+      <p>Proposta válida por 15 dias</p>
+      <strong>Aguardamos sua confirmação</strong>
+      <br/>
+      <span class="validity-badge">Março · 2026</span>
+    </div>
+  </footer>
+ 
+</div>
+</body>
+</html>
